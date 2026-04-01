@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matematik Kalkulyator</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+    </div>
+
+    <div class="wrap">
+      <div class="label-row">
+        <span class="title">Matematik Kalkulyator</span>
+        <span class="ver">v2.0</span>
+        <span class="ver">Mansur.dev</span>
+      </div>
+
+      <div class="card">
+        <div class="top-bar">
+          <button class="tab on" onclick="setMode('std')">Standart</button>
+          <button class="tab" onclick="setMode('sci')">Ilmiy</button>
+          <button class="deg-pill" id="degPill" onclick="togDeg()">DEG</button>
+        </div>
+
+        <!-- DISPLAY -->
+        <div class="disp" id="disp">
+          <button class="hist-btn" onclick="togHist()">⏱</button>
+          <div class="expr" id="expr"></div>
+          <div class="num" id="num">0</div>
+          <div class="disp-foot">
+            <span class="m-tag" id="mTag">MEM</span>
+            <span class="mode-tag" id="modeTag">STANDART</span>
+          </div>
+        </div>
+
+        <!-- HISTORY -->
+        <div class="hist-panel" id="histPanel">
+          <div class="hist-empty" id="histEmpty">Hozircha tarix yo'q</div>
+          <div id="histList"></div>
+          <div class="hist-foot">
+            <button onclick="clrHist()">Tarixni tozalash</button>
+          </div>
+        </div>
+
+        <!-- KEYPAD -->
+        <div class="keypad">
+          <!-- MEMORY -->
+          <div class="g5">
+            <button class="btn sm mem" onclick="mC()">MC</button>
+            <button class="btn sm mem" onclick="mR()">MR</button>
+            <button class="btn sm mem" onclick="mS()">MS</button>
+            <button class="btn sm mem" onclick="mP()">M+</button>
+            <button class="btn sm mem" onclick="mM()">M−</button>
+          </div>
+
+          <!-- SCIENTIFIC -->
+          <div class="sci-area" id="sciArea">
+            <div class="g5">
+              <button class="btn sm fn" onclick="fn('sin')">sin</button>
+              <button class="btn sm fn" onclick="fn('cos')">cos</button>
+              <button class="btn sm fn" onclick="fn('tan')">tan</button>
+              <button class="btn sm fn" onclick="fn('asin')">sin⁻¹</button>
+              <button class="btn sm fn" onclick="fn('acos')">cos⁻¹</button>
+            </div>
+            <div class="g5">
+              <button class="btn sm fn" onclick="fn('atan')">tan⁻¹</button>
+              <button class="btn sm fn" onclick="fn('log')">log</button>
+              <button class="btn sm fn" onclick="fn('ln')">ln</button>
+              <button class="btn sm fn" onclick="fn('log2')">log₂</button>
+              <button class="btn sm fn" onclick="fn('sqrt')">√</button>
+            </div>
+            <div class="g5">
+              <button class="btn sm fn" onclick="fn('cbrt')">∛</button>
+              <button class="btn sm fn" onclick="appendOp('^')">xʸ</button>
+              <button class="btn sm fn" onclick="fn('sq')">x²</button>
+              <button class="btn sm fn" onclick="fn('cube')">x³</button>
+              <button class="btn sm fn" onclick="fn('inv')">1/x</button>
+            </div>
+            <div class="g5">
+              <button class="btn sm fn" onclick="fn('fact')">n!</button>
+              <button class="btn sm fn" onclick="fn('abs')">|x|</button>
+              <button class="btn sm fn" onclick="fn('exp')">eˣ</button>
+              <button class="btn sm fn" onclick="fn('10x')">10ˣ</button>
+              <button class="btn sm fn" onclick="fn('neg')">±</button>
+            </div>
+            <div class="g5">
+              <button class="btn sm ct" onclick="cst('PI')">π</button>
+              <button class="btn sm ct" onclick="cst('E')">e</button>
+              <button class="btn sm sp" onclick="appendOp('(')">(</button>
+              <button class="btn sm sp" onclick="appendOp(')')">)</button>
+              <button class="btn sm fn" onclick="fn('floor')">⌊x⌋</button>
+            </div>
+            <div class="divline"></div>
+          </div>
+
+          <!-- MAIN -->
+          <div class="g4">
+            <button class="btn lg cl" onclick="clrAll()">AC</button>
+            <button class="btn lg sp" onclick="fn('neg')">±</button>
+            <button class="btn lg sp" onclick="appendOp('%')">%</button>
+            <button class="btn lg op" onclick="appendOp('÷')">÷</button>
+
+            <button class="btn lg n" onclick="inp('7')">7</button>
+            <button class="btn lg n" onclick="inp('8')">8</button>
+            <button class="btn lg n" onclick="inp('9')">9</button>
+            <button class="btn lg op" onclick="appendOp('×')">×</button>
+
+            <button class="btn lg n" onclick="inp('4')">4</button>
+            <button class="btn lg n" onclick="inp('5')">5</button>
+            <button class="btn lg n" onclick="inp('6')">6</button>
+            <button class="btn lg op" onclick="appendOp('−')">−</button>
+
+            <button class="btn lg n" onclick="inp('1')">1</button>
+            <button class="btn lg n" onclick="inp('2')">2</button>
+            <button class="btn lg n" onclick="inp('3')">3</button>
+            <button class="btn lg op" onclick="appendOp('+')">+</button>
+
+            <button class="btn lg n sp2" onclick="inp('0')">0</button>
+            <button class="btn lg n" onclick="dot()">.</button>
+            <button class="btn lg eq" onclick="calc()">=</button>
+          </div>
+
+          <!-- BOTTOM -->
+          <div class="g4">
+            <button class="btn sm sp" onclick="bksp()">⌫</button>
+            <button class="btn sm sp" onclick="appendOp('(')">(</button>
+            <button class="btn sm sp" onclick="appendOp(')')">)</button>
+            <button class="btn sm fn" onclick="fn('sqrt')">√</button>
+          </div>
+        </div>
+
+        <div class="card-foot">
+          <span>Matematik Kalkulyator</span>
+          <span class="ds"></span>
+          <span class="gd">Barcha Amallar</span>
+          <span class="ds"></span>
+          <span>2026</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="./java.js"></script>
+  </body>
+</html>
